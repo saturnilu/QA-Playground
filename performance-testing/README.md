@@ -90,6 +90,14 @@ p95 per endpoint (ms):
 
 Nama file report pakai jam UTC (7 jam lebih awal dari tabel). Report-nya cuma ada di lokal, folder `reports/` tidak di-push.
 
+Dashboard load run 3 (20 user). Response time stabil di bawah 300 ms:
+
+![Dashboard load test](screenshots/load-dashboard.png)
+
+Dashboard stress test. Waktu user naik ke 100, response time ikut naik sampai sekitar 4 detik, tapi tidak ada request yang gagal:
+
+![Dashboard stress test](screenshots/stress-dashboard.png)
+
 ## Temuan
 
 1. Di 20 user target terpenuhi. Load test dijalankan 3 kali, run 2 dan 3 lulus semua threshold dengan jarak jauh

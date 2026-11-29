@@ -23,6 +23,12 @@ URL aplikasi bisa diganti lewat environment variable `BASE_URL`.
 | `npm run test:record -- --speed=1.5` | Mode lambat, 1,5x lebih lambat lagi |
 | `npm run typecheck` | Cek TypeScript |
 
+## Demo
+
+Rekaman test jalan di Chrome.
+
+[Tonton demo](https://drive.google.com/file/d/1Ez7dFl8PJ269soBQWt7vDmCECybWmILi/view?usp=drive_link)
+
 ## Struktur
 
 ```
@@ -44,7 +50,17 @@ reports/   hasil run dalam format JUnit XML, tidak di-push
 
 Run 25 Nov 2026, headless, setelah `npm run seed`. Report JUnit XML-nya cuma ada di lokal (`reports/` tidak di-push).
 
-**122 test, 97 pass, 25 fail.** Semua test yang gagal sudah dicek dan disebabkan bug di aplikasi:
+**122 test, 97 pass, 25 fail.**
+
+Screenshot di bawah diambil dari run mode record (29 Nov 2026). Test yang gagal di Login dan Product Catalog sama dengan run 25 Nov:
+
+![Final summary](screenshots/FinalSummary.png)
+
+![Login test](screenshots/LoginTest.png)
+
+![Product catalog test](screenshots/ProductCatalogTest.png)
+
+Semua test yang gagal sudah dicek dan disebabkan bug di aplikasi:
 
 | Test yang gagal | Bug |
 |---|---|

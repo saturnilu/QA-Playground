@@ -64,6 +64,8 @@ Hasilnya sama dengan run 25 Nov 2026.
 
 **73 test case: 54 pass, 19 fail (279 assertion, 22 gagal).**
 
+![Summary report htmlextra](screenshots/api-report-summary.png)
+
 | Test yang gagal | Hasil aktual | Bug |
 |---|---|---|
 | TC-API-AUTH-005, -006 | Login gagal mengembalikan 200 (`success: false`), bukan 401 | BUG-024 |
