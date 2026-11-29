@@ -1,0 +1,33 @@
+{
+  "name": "automation-testing",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test:e2e": "tsx scripts/run-tests.ts",
+    "test:headless": "tsx scripts/run-tests.ts --headless",
+    "test:record": "tsx scripts/run-tests.ts --record",
+    "test:login": "tsx scripts/run-tests.ts login",
+    "test:register": "tsx scripts/run-tests.ts register",
+    "test:authorization": "tsx scripts/run-tests.ts authorization",
+    "test:product": "tsx scripts/run-tests.ts productcatalog",
+    "test:search": "tsx scripts/run-tests.ts search",
+    "test:cart": "tsx scripts/run-tests.ts cart",
+    "test:checkout": "tsx scripts/run-tests.ts checkout",
+    "test:orders": "tsx scripts/run-tests.ts orderhistory",
+    "test:admin": "tsx scripts/run-tests.ts adminproduct",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "selenium-webdriver": "^4.51.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/selenium-webdriver": "^4.35.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

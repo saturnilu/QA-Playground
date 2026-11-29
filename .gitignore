@@ -1,0 +1,8 @@
+node_modules/
+
+# lock files from Excel / WPS while a document is open
+~$*
+
+automation-testing/reports/
+api-testing/reports/
+performance-testing/reports/

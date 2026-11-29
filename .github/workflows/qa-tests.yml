@@ -1,0 +1,92 @@
+name: QA tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  APP_REPO: KunalPS98/qa-playground
+  APP_REF: 5411cc167b33ed17408317d73bc19bc53ec3447a
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Playground-QA
+        uses: actions/checkout@v4
+
+      - name: Checkout QA Playground app
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.APP_REPO }}
+          ref: ${{ env.APP_REF }}
+          path: app
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            api-testing/package-lock.json
+            automation-testing/package-lock.json
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: 2.2.0
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefix app
+          npm ci --prefix api-testing
+          npm ci --prefix automation-testing
+
+      - name: Start app
+        working-directory: app
+        run: |
+          npm run seed
+          nohup node server.js > ../app.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:3000/ && exit 0
+            sleep 1
+          done
+          cat ../app.log
+          exit 1
+
+      - name: API test (Newman)
+        working-directory: api-testing
+        continue-on-error: true
+        run: npm run test:api
+
+      - name: UI test (Selenium)
+        continue-on-error: true
+        run: |
+          npm run seed --prefix app
+          cd automation-testing
+          npm run test:headless
+
+      - name: Performance smoke test (k6)
+        continue-on-error: true
+        run: |
+          npm run seed --prefix app
+          cd performance-testing
+          npm run test:smoke
+
+      - name: Summary
+        run: node .github/scripts/ci-summary.js
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            api-testing/reports/
+            automation-testing/reports/
+            performance-testing/reports/
+            app.log

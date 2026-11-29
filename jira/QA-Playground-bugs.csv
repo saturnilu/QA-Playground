@@ -1,0 +1,668 @@
+Summary,Issue Type,Priority,Description,Labels,Labels,Labels,Labels
+[Checkout] Stock is not reduced after checkout,Bug,High,"*Bug ID:* BUG-001
+*Related Test Case:* TC-PROD-003, TC-API-ORD-006
+*Module:* Product Catalog / Checkout
+*Severity:* High
+*Layer:* UI + API
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is logged in as customer
+
+*Steps to Reproduce:*
+1. Check stock of USB-C Hub (80)
+2. Add USB-C Hub to cart
+3. Checkout and place order
+4. Check stock of USB-C Hub on product page and database
+
+*Expected Result:*
+Stock should go down based on the quantity ordered
+
+*Actual Result:*
+Stock is still 80 on the product page and in the database
+
+*Evidence:* Screenshot
+
+*Remarks:* Checked on the UI and the database. Also happens in API test TC-API-ORD-006",bug-001,sev-high,layer-ui-api,product-catalog
+[Sorting] Sort by price is reversed,Bug,High,"*Bug ID:* BUG-002
+*Related Test Case:* TC-SORT-001, TC-SORT-002, TC-SORT-004
+*Module:* Search & Sorting
+*Severity:* Medium
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on products page
+
+*Steps to Reproduce:*
+1. Select sort Price: Low to High
+2. Check the order of the price
+3. Select sort Price: High to Low
+4. Check the order of the price
+
+*Expected Result:*
+Low to High should show the cheapest product first, High to Low the most expensive first
+
+*Actual Result:*
+Low to High shows the most expensive product first, High to Low shows the cheapest first
+
+*Evidence:* Screenshot
+
+*Remarks:* Both sort options have the same issue, so it is reported as 1 bug",bug-002,sev-medium,layer-ui,search-sorting
+[Product Management] Product price is not saved after edit,Bug,High,"*Bug ID:* BUG-003
+*Related Test Case:* TC-MGMT-010, TC-API-PROD-017, TC-API-PROD-018
+*Module:* Product Management
+*Severity:* High
+*Layer:* UI + API
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is logged in as admin
+
+*Steps to Reproduce:*
+1. Go to product management
+2. Click Edit on Wireless Mouse (ELEC-001, price 19.99)
+3. Change price to 20
+4. Click Save button
+5. Check the price on the list
+
+*Expected Result:*
+Price should change to 20
+
+*Actual Result:*
+Price is still 19.99, and there is no error message
+
+*Evidence:* Screenshot
+
+*Remarks:* Found by automation (TC-MGMT-010) on 19 Nov 2026, retested manually on 21 Nov 2026. Editing name and stock works, only the price does not get saved. Also happens in API (TC-API-PROD-018)",bug-003,sev-high,layer-ui-api,product-management
+[Search] Search is case sensitive,Bug,High,"*Bug ID:* BUG-004
+*Related Test Case:* TC-SRCH-001
+*Module:* Search & Sorting
+*Severity:* Medium
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on products page
+
+*Steps to Reproduce:*
+1. Type ""mechanical keyboard"" on search field
+2. Check the result
+3. Type ""Mechanical Keyboard"" on search field
+4. Check the result
+
+*Expected Result:*
+Mechanical Keyboard should be shown for both keywords
+
+*Actual Result:*
+""mechanical keyboard"" finds nothing, only ""Mechanical Keyboard"" finds the product
+
+*Evidence:* Screenshot
+
+*Remarks:* Related to FR-007",bug-004,sev-medium,layer-ui,search-sorting
+[Product Management] Duplicate SKU shows database error page,Bug,Medium,"*Bug ID:* BUG-005
+*Related Test Case:* TC-MGMT-004, TC-API-PROD-015
+*Module:* Product Management
+*Severity:* Medium
+*Layer:* UI + API
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is logged in as admin
+
+*Steps to Reproduce:*
+1. Go to product management
+2. Click + Add Product
+3. Fill all fields with SKU ELEC-001 (already used)
+4. Click Save button
+
+*Expected Result:*
+Product should not be saved and an error message about the SKU should be shown
+
+*Actual Result:*
+Error page with ""UNIQUE constraint failed: products.sku"" and stack trace is shown
+
+*Evidence:* Screenshot
+
+*Remarks:* Product is not saved, but the error is not user friendly and it shows the server file path. Also happens in API (TC-API-PROD-015)",bug-005,sev-medium,layer-ui-api,product-management
+[Navbar] Pricing link opens 404 page,Bug,Medium,"*Bug ID:* BUG-006
+*Related Test Case:* TC-UI-001, TC-UI-005
+*Module:* Navigation / UI
+*Severity:* Medium
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+App is running
+
+*Steps to Reproduce:*
+1. Go to home page
+2. Click Pricing on navbar
+
+*Expected Result:*
+Pricing page should be shown
+
+*Actual Result:*
+404 Page Not Found is shown
+
+*Evidence:* Screenshot
+
+*Remarks:* Found in TC-UI-001 and TC-UI-005",bug-006,sev-medium,layer-ui,navigation
+[Cart] Cart is empty after logout and login again,Bug,Medium,"*Bug ID:* BUG-007
+*Related Test Case:* TC-CART-007
+*Module:* Shopping Cart
+*Severity:* Medium
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is logged in as customer
+
+*Steps to Reproduce:*
+1. Add product to cart
+2. Logout
+3. Login again with same account
+4. Go to cart page
+
+*Expected Result:*
+Product should still be in the cart
+
+*Actual Result:*
+Cart is empty
+
+*Evidence:* Screenshot
+
+*Remarks:* Not written in the requirement. Expected result is based on other online shops. If this is by design, change it to an improvement",bug-007,sev-medium,layer-ui,shopping-cart
+[Products] Out of stock Add to Cart button still changes on hover,Bug,Low,"*Bug ID:* BUG-008
+*Related Test Case:* TC-UI-003
+*Module:* Product Catalog / UI
+*Severity:* Low
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+There is product with 0 stock
+
+*Steps to Reproduce:*
+1. Go to products page
+2. Find product with 0 stock
+3. Hover on Add to Cart button
+
+*Expected Result:*
+Button should look disabled and not change on hover
+
+*Actual Result:*
+Button changes on hover like an active button
+
+*Evidence:* Screenshot
+
+*Remarks:* Button cannot be clicked, only the look is wrong",bug-008,sev-low,layer-ui,product-catalog
+[Products] Add to Cart buttons are not aligned,Bug,Low,"*Bug ID:* BUG-009
+*Related Test Case:* TC-UI-002
+*Module:* Product Catalog / UI
+*Severity:* Low
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on products page
+
+*Steps to Reproduce:*
+1. Check Add to Cart button on each product card
+2. Compare the position
+
+*Expected Result:*
+All buttons should be in the same position
+
+*Actual Result:*
+Some buttons are not aligned with the others
+
+*Evidence:* Screenshot
+
+*Remarks:* UI issue, only on the products page",bug-009,sev-low,layer-ui,product-catalog
+[Profile] Priya account shows Admin role,Bug,Medium,"*Bug ID:* BUG-010
+*Related Test Case:* TC-AUTH-009
+*Module:* Authentication / User Profile
+*Severity:* Medium
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+Priya account should be Customer
+
+*Steps to Reproduce:*
+1. Login with priya@qaplayground.test
+2. Go to profile page
+3. Check the role
+
+*Expected Result:*
+Role should be Customer
+
+*Actual Result:*
+Role is Admin
+
+*Evidence:* Screenshot
+
+*Remarks:* Priya still cannot open the admin dashboard, so only the role text is wrong",bug-010,sev-medium,layer-ui,authentication
+[Login] Empty email and password shows wrong error message,Bug,Low,"*Bug ID:* BUG-011
+*Related Test Case:* TC-AUTH-010
+*Module:* Authentication
+*Severity:* Low
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on login page
+
+*Steps to Reproduce:*
+1. Leave email empty
+2. Leave password empty
+3. Click Login button
+
+*Expected Result:*
+A required field message should be shown
+
+*Actual Result:*
+""Invalid email or password."" is shown
+
+*Evidence:* Screenshot
+
+*Remarks:* Same message as wrong password. User is not logged in",bug-011,sev-low,layer-ui,authentication
+[Search] No message when search result is empty,Bug,Low,"*Bug ID:* BUG-012
+*Related Test Case:* TC-SRCH-002
+*Module:* Search & Sorting
+*Severity:* Low
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on products page
+
+*Steps to Reproduce:*
+1. Type product name that does not exist
+2. Check the result
+
+*Expected Result:*
+A ""no result"" message should be shown
+
+*Actual Result:*
+No product and no message is shown
+
+*Evidence:* Screenshot
+
+*Remarks:* User cannot tell if the search is working or not",bug-012,sev-low,layer-ui,search-sorting
+[Checkout] User can order more than available stock,Bug,High,"*Bug ID:* BUG-013
+*Related Test Case:* TC-CHK-006, TC-CART-013, TC-API-ORD-010, TC-API-ORD-011
+*Module:* Checkout / Shopping Cart
+*Severity:* High
+*Layer:* UI + API
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+There is product with stock 1
+
+*Steps to Reproduce:*
+1. Add the product to cart
+2. Change quantity to 5
+3. Click Update button
+4. Checkout and place order
+
+*Expected Result:*
+Order should not be created and an error message about stock should be shown
+
+*Actual Result:*
+Order is created with quantity 5, no error message
+
+*Evidence:* Screenshot
+
+*Remarks:* Also found in TC-CART-013 (stock 45, quantity 46). Also happens in API (TC-API-ORD-010, TC-API-ORD-011)",bug-013,sev-high,layer-ui-api,checkout
+[Products] Wrong message when there is no product,Bug,Low,"*Bug ID:* BUG-014
+*Related Test Case:* TC-PROD-006
+*Module:* Product Catalog
+*Severity:* Low
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+Use database with no product
+
+*Steps to Reproduce:*
+1. Run app with empty product database
+2. Go to products page without filter
+
+*Expected Result:*
+A ""no product"" message should be shown
+
+*Actual Result:*
+""No products match your filters."" is shown even though no filter is used
+
+*Evidence:* Screenshot
+
+*Remarks:* Page does not crash, only the message is wrong",bug-014,sev-low,layer-ui,product-catalog
+[Register] Error message does not say which field is empty,Bug,Medium,"*Bug ID:* BUG-015
+*Related Test Case:* TC-UI-007
+*Module:* Forms / User Interface
+*Severity:* Low
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on register page
+
+*Steps to Reproduce:*
+1. Leave name field empty
+2. Fill other fields
+3. Click Create Account button
+
+*Expected Result:*
+Error message should say which field is empty
+
+*Actual Result:*
+""All fields are required."" is shown, but it does not say which field
+
+*Evidence:* Screenshot
+
+*Remarks:* Also found in TC-AUTH-002. Related to BUG-011",bug-015,sev-low,layer-ui,forms
+[Register] Account is created even if confirm password is different,Bug,Medium,"*Bug ID:* BUG-016
+*Related Test Case:* TC-AUTH-011
+*Module:* Authentication
+*Severity:* Medium
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on register page
+
+*Steps to Reproduce:*
+1. Input name and new email
+2. Input password StrongPass123!
+3. Input confirm password Different123!
+4. Click Create Account button
+
+*Expected Result:*
+Account should not be created and ""Passwords do not match."" should be shown
+
+*Actual Result:*
+Account is created and user is logged in, no error message
+
+*Evidence:* Screenshot",bug-016,sev-medium,layer-ui,authentication
+[Register] Email with plus sign (+) is not accepted,Bug,Medium,"*Bug ID:* BUG-017
+*Related Test Case:* TC-AUTH-012
+*Module:* Authentication
+*Severity:* Low
+*Layer:* UI
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on register page
+
+*Steps to Reproduce:*
+1. Input name
+2. Input email bug+017@test.com
+3. Input password and confirm password
+4. Click Create Account button
+
+*Expected Result:*
+Account should be created
+
+*Actual Result:*
+""Please enter a valid email address."" is shown
+
+*Evidence:* Screenshot",bug-017,sev-low,layer-ui,authentication
+[Register] Account is created with password shorter than 8 characters,Bug,Medium,"*Bug ID:* BUG-018
+*Related Test Case:* TC-AUTH-013, TC-API-AUTH-012
+*Module:* Authentication
+*Severity:* Medium
+*Layer:* UI + API
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is on register page
+
+*Steps to Reproduce:*
+1. Input name and new email
+2. Input password 1
+3. Input confirm password 1
+4. Click Create Account button
+
+*Expected Result:*
+Account should not be created and an error message about password length should be shown
+
+*Actual Result:*
+Account is created and user is logged in, no error message
+
+*Evidence:* Screenshot
+
+*Remarks:* Found by API test (TC-API-AUTH-012) on 25 Nov 2026, retested manually on 27 Nov 2026. The page says at least 8 characters. TC-AUTH-013 is added",bug-018,sev-medium,layer-ui-api,authentication
+[Product Management] Product with negative price and stock can be saved,Bug,Medium,"*Bug ID:* BUG-019
+*Related Test Case:* TC-MGMT-011, TC-API-PROD-016
+*Module:* Product Management
+*Severity:* Medium
+*Layer:* UI + API
+*Environment:* Local (localhost:3000), Chrome 158, Windows 11
+
+*Preconditions:*
+User is logged in as admin
+
+*Steps to Reproduce:*
+1. Go to product management
+2. Click + Add Product
+3. Fill SKU, name and category
+4. Input price -5 and stock -3
+5. Click Save button
+
+*Expected Result:*
+Product should not be saved and an error message should be shown
+
+*Actual Result:*
+Product is saved with price -5.00 and stock -3
+
+*Evidence:* Screenshot
+
+*Remarks:* Found by API test (TC-API-PROD-016) on 25 Nov 2026, retested manually on 27 Nov 2026. TC-MGMT-011 is added",bug-019,sev-medium,layer-ui-api,product-management
+[Users API] User detail shows password hash and API token,Bug,High,"*Bug ID:* BUG-020
+*Related Test Case:* TC-API-USER-003, TC-API-USER-004
+*Module:* User Management
+*Severity:* Critical
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+User is logged in as customer (API token)
+
+*Steps to Reproduce:*
+1. Login as Charlie with POST /api/auth/login
+2. Send GET /api/users/1 (admin) with Charlie token
+3. Check the response
+
+*Expected Result:*
+password_hash and api_token should not be returned
+
+*Actual Result:*
+password_hash and api_token of the admin are returned. The customer can use the admin token to open admin-only data, like the user list
+
+*Evidence:* Newman report 27 Nov 2026
+
+*Remarks:* Same issue on own user data. Not visible on the UI",bug-020,sev-critical,layer-api,user-management
+[Auth API] Token of sample accounts can be guessed from email,Bug,High,"*Bug ID:* BUG-021
+*Related Test Case:* TC-API-AUTH-017
+*Module:* Authentication
+*Severity:* High
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+App is running with seed data
+
+*Steps to Reproduce:*
+1. Login as Charlie with POST /api/auth/login
+2. Check the token
+3. Change email charlie@qaplayground.test to hex
+
+*Expected Result:*
+Token should be random
+
+*Actual Result:*
+Token is tok_ + email in hex, so it can be made without the password
+
+*Evidence:* Newman report 27 Nov 2026
+
+*Remarks:* Only for the sample accounts. New accounts from register get a different token",bug-021,sev-high,layer-api,authentication
+[Users API] User list returns API token of all users,Bug,Medium,"*Bug ID:* BUG-022
+*Related Test Case:* TC-API-USER-001
+*Module:* User Management
+*Severity:* Medium
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+User is logged in as admin (API token)
+
+*Steps to Reproduce:*
+1. Send GET /api/users with admin token
+2. Check each user
+
+*Expected Result:*
+api_token of users should not be returned
+
+*Actual Result:*
+Every user in the list has their api_token
+
+*Evidence:* Newman report 27 Nov 2026
+
+*Remarks:* Not shown on the admin users page",bug-022,sev-medium,layer-api,user-management
+[Auth API] Register API accepts invalid email format,Bug,Medium,"*Bug ID:* BUG-023
+*Related Test Case:* TC-API-AUTH-011
+*Module:* Authentication
+*Severity:* Medium
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+App is running
+
+*Steps to Reproduce:*
+1. Send POST /api/auth/register with email not-an-email
+2. Check the response
+
+*Expected Result:*
+Status 400 and the account is not created
+
+*Actual Result:*
+Status 201, account is created
+
+*Evidence:* Newman report 27 Nov 2026
+
+*Remarks:* Register page rejects this email, only the API accepts it",bug-023,sev-medium,layer-api,authentication
+[Auth API] Failed login returns status 200,Bug,Low,"*Bug ID:* BUG-024
+*Related Test Case:* TC-API-AUTH-005, TC-API-AUTH-006, TC-API-AUTH-007
+*Module:* Authentication
+*Severity:* Low
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+App is running
+
+*Steps to Reproduce:*
+1. Send POST /api/auth/login with wrong password
+2. Send POST /api/auth/login with unregistered email
+3. Send POST /api/auth/login with empty body
+
+*Expected Result:*
+Status 401 for wrong email or password, and 400 for empty body
+
+*Actual Result:*
+Status 200 with success: false
+
+*Evidence:* Newman report 27 Nov 2026
+
+*Remarks:* Login page shows the correct error message, only the status code is wrong",bug-024,sev-low,layer-api,authentication
+"[Products API] Price of Mechanical Keyboard is string, not number",Bug,Medium,"*Bug ID:* BUG-025
+*Related Test Case:* TC-API-PROD-008
+*Module:* Product Catalog
+*Severity:* Low
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+App is running
+
+*Steps to Reproduce:*
+1. Send GET /api/products/2
+2. Check type of price
+
+*Expected Result:*
+Price should be a number, same as the other products
+
+*Actual Result:*
+Price is a string ""59.99""
+
+*Evidence:* Newman report 27 Nov 2026
+
+*Remarks:* Price on the UI is correct",bug-025,sev-low,layer-api,product-catalog
+[Products API] Delete product that does not exist returns 200,Bug,Low,"*Bug ID:* BUG-026
+*Related Test Case:* TC-API-PROD-024
+*Module:* Product Management
+*Severity:* Low
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+User is logged in as admin (API token)
+
+*Steps to Reproduce:*
+1. Send DELETE /api/products/999999 with admin token
+2. Check the response
+
+*Expected Result:*
+Status 404
+
+*Actual Result:*
+Status 200 with success: true
+
+*Evidence:* Newman report 27 Nov 2026",bug-026,sev-low,layer-api,product-management
+[Orders API] Create order returns 200 instead of 201,Bug,Low,"*Bug ID:* BUG-027
+*Related Test Case:* TC-API-ORD-004
+*Module:* Checkout
+*Severity:* Low
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+User is logged in as customer (API token)
+
+*Steps to Reproduce:*
+1. Send POST /api/orders with 2 Wireless Mouse and 1 Clean Code
+2. Check the status code
+
+*Expected Result:*
+Status 201
+
+*Actual Result:*
+Status 200, order is created
+
+*Evidence:* Newman report 27 Nov 2026",bug-027,sev-low,layer-api,checkout
+[Orders API] Order with quantity 0 is accepted,Bug,Low,"*Bug ID:* BUG-028
+*Related Test Case:* TC-API-ORD-009
+*Module:* Checkout
+*Severity:* Low
+*Layer:* API
+*Environment:* Local (localhost:3000/api), Newman 6, Windows 11
+
+*Preconditions:*
+User is logged in as customer (API token)
+
+*Steps to Reproduce:*
+1. Send POST /api/orders with Wireless Mouse quantity 0
+2. Open the order detail
+
+*Expected Result:*
+Status 400 and the order is not created
+
+*Actual Result:*
+Status 200, order is created with quantity 1
+
+*Evidence:* Newman report 27 Nov 2026
+
+*Remarks:* UI does not allow quantity 0",bug-028,sev-low,layer-api,checkout

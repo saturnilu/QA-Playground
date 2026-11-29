@@ -1,0 +1,18 @@
+{
+  "name": "api-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API test for QA Playground with Postman and Newman",
+  "scripts": {
+    "test:api": "node scripts/run-api.js",
+    "test:auth": "node scripts/run-api.js \"01 Auth\"",
+    "test:products": "node scripts/run-api.js \"02 Products\"",
+    "test:users": "node scripts/run-api.js \"03 Users\"",
+    "test:orders": "node scripts/run-api.js \"04 Orders\""
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
